@@ -21,7 +21,6 @@
  * [Spinner](Widget-Reference-Spinner)
  * [TextBox](Widget-Reference-TextBox)
  * [TreeView](Widget-Reference-TreeView)
- * [Spinner](Widget-Reference-Spinner)
 
 ## Other classes
  * [ClickHandler](Widget-Reference-ClickHandler)
