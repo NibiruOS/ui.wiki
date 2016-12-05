@@ -1,7 +1,7 @@
 # Widget Reference
 
 ## Panels
- * [AbsolutePanel](../Widget-Reference-AbsolutePanel)
+ * [AbsolutePanel](Widget-Reference-AbsolutePanel)
  * [GridPanel](../Widget-Reference-GridPanel)
  * [HorizontalPanel](../Widget-Reference-HorizontalPanel)
  * [RelativePanel](../Widget-Reference-RelativePanel)
