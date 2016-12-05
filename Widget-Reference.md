@@ -22,7 +22,6 @@
  * [TextBox](Widget-Reference-TextBox)
  * [TreeView](Widget-Reference-TreeView)
  * [Spinner](Widget-Reference-Spinner)
- * [Spinner](Widget-Reference-Spinner)
 
 ## Other classes
  * [ClickHandler](Widget-Reference-ClickHandler)
@@ -30,6 +29,7 @@
  * [HasClickHandler](Widget-Reference-HasClickHandler)
  * [HasContent](Widget-Reference-HasContent)
  * [IsParent](Widget-Reference-IsParent)
+ * [Looper](Widget-Reference-Looper)
  * [ResourcesBasePath](Widget-Reference-ResourcesBasePath)
  * [ValueWidget](Widget-Reference-ValueWidget)
  * [Viewport](Widget-Reference-Viewport)
