@@ -13,12 +13,27 @@ The glue for all the components is the dependency injection pattern. The classes
 
 Each time you need to instantiate a component, you should just inject a `javax.inject.Provider<T>`, where `T` is the widget type. In some specific cases ([ComboBox](Widget-Reference-ComboBox) and [RadioButtonGroup](Widget-Reference-RadioButtonGroup)), you may need to inject a factory, in order to keep type safety.
 
+Each widget has a `asNative()` method that returns the native widget. You will need to use this method to add the widget/panel to the native container (usually a root container or panel).
+
 ## Builder-based DSL
 Usually, you will not need to inject a `Provider` for a widget. Instead, you will use a builder. The builder internally uses a `Provider` to instantiate the widget, but provides methods for allowing a less verbose widget creation. This is the internal DSL (Domain Specific Language) for UI creation.
 
 The DSL takes advantage of the Java type system to ensure that each parameter set has a correct type.
 
 The DSL fits well with the compound model for the UI. In many cases you will be able to define the UI in a single sentence, such as in this example:
+
+    @Inject
+    public LoginDisplay(UiMessages uiMessages,
+                        Provider<VerticalPanelBuilder> verticalPanel,
+                        Provider<RelativePanelBuilder> relativePanel,
+                        Provider<ImageBuilder> image,
+                        Provider<LabelBuilder> label,
+                        Provider<FormBuilder> form,
+                        Provider<TextBoxBuilder> textBox,
+                        Provider<PasswordBoxBuilder> passwordBox,
+                        Provider<ButtonBuilder> button,
+                        Provider<PopupBuilder> popup) {
+    ...
 
         container = relativePanel.get()
                 .width(Size.MATCH_PARENT)
