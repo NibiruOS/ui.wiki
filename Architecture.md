@@ -74,7 +74,7 @@ The DSL fits well with the compound model for the UI. In many cases you will be 
 In some cases (such as circular dependencies), you may need to use intermediate variables.
 
 ## Bindings
-Component properties are exposed as [Nibiru Model](../../../model) objects. This allows implementing type-safe bindings. Please refer to [Nibiru Model](../../../model) documentation.
+Component properties are exposed as [Nibiru Model](../../model) objects. This allows implementing type-safe bindings. Please refer to [Nibiru Model](../../model) documentation.
 
 ## Layouts
 Layouts are implemented in a generic way. Each platform just provides an implementation of an absolute layout. More complex layouts (vertical, horizontal, relative, grid, etc.) are implemented using generic components. This way, the layout behavior is unified across the different platforms. Also, it enables implementing some features not available on certain platforms, such as relative layouts or styles.
