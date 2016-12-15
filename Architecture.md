@@ -74,8 +74,22 @@ The DSL fits well with the compound model for the UI. In many cases you will be 
 In some cases (such as circular dependencies), you may need to use intermediate variables.
 
 ## Bindings
+Component properties are exposed as [Nibiru Model](../../../model) objects. This allows implementing type-safe bindings. Please refer to [Nibiru Model](../../../model) documentation.
 
 ## Layouts
+Layouts are implemented in a generic way. Each platform just provides an implementation of an absolute layout. More complex layouts (vertical, horizontal, relative, grid, etc.) are implemented using generic components. This way, the layout behavior is unified across the different platforms. Also, it enables implementing some features not available on certain platforms, such as relative layouts or styles.
+
+TODO: Explain the layout algorithm.
+
+## Styles
+The style framework provides a cross-platform, type safe way to define styles. Since styles are defined using Java classes, you can manage instances as you want (for example, singleton instances for shared styles). You can also take advantage of inheritance.
+
+## Custom components
+Since the entire framework is based on dependency injection, building new components is really easy.
+
+### Custom Widgets
+
+### Custom Layouts
 
 ## Technology stack
  * [HTML](http://en.wikipedia.org/wiki/HTML) platform: [GWT](http://www.gwtproject.org), [MGWT](http://www.m-gwt.com/).
