@@ -1,4 +1,4 @@
-	# Setup
+# Setup
 ## Core
 ### Apache Maven
 ```
