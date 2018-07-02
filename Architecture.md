@@ -22,54 +22,67 @@ The DSL takes advantage of the Java type system to ensure that each parameter se
 
 The DSL fits well with the compound model for the UI. In many cases you will be able to define the UI in a single sentence, such as in this example:
 
-    @Inject
-    public LoginDisplay(UiMessages uiMessages,
-                        Provider<VerticalPanelBuilder> verticalPanel,
-                        Provider<RelativePanelBuilder> relativePanel,
-                        Provider<ImageBuilder> image,
-                        Provider<LabelBuilder> label,
-                        Provider<FormBuilder> form,
-                        Provider<TextBoxBuilder> textBox,
-                        Provider<PasswordBoxBuilder> passwordBox,
-                        Provider<ButtonBuilder> button,
-                        Provider<PopupBuilder> popup) {
-    ...
-
-        container = relativePanel.get()
-                .width(Size.MATCH_PARENT)
-                .height(Size.MATCH_PARENT)
-                .prepare(logoImage)
-                    .alignTop(0)
-                    .centerHorizontally(0)
-                    .add()
-                .prepare(pageTitle)
-                    .centerHorizontally(0)
-                    .below(logoImage, 10)
-                    .add()
-                .prepare(relativePanel.get()
-                        .width(Size.MATCH_PARENT)
-                        .height(Size.WRAP_CONTENT)
-                        .styleClass(Styles.FORM)
-                        .prepare(form.get()
-                                .field(label.get()
-                                        .styleClass(Styles.LABEL)
-                                        .value(uiMessages.username())
-                                        .build(), username = textBox.get().width(Size.exactly(150)).styleClass(Styles.EDIT_TEXT).value("").build())
-                                .field(label.get()
-                                        .styleClass(Styles.LABEL)
-                                        .value(uiMessages.password())
-                                        .build(), password = passwordBox.get().width(Size.exactly(150)).styleClass(Styles.PASSWORD_TEXT).value("").build())
-                                .button(loginButton = button.get()
-                                        .value(uiMessages.ok())
-                                        .build())
-                                .build())
-                            .alignTop(10)
-                            .centerHorizontally(0)
-                            .add()
-                        .build())
-                    .below(pageTitle, 0)
-                    .add()
-                .build();
+```
+@Inject
+public LoginDisplay(UiBuilder uiBuilder,
+                    UiMessages uiMessages,
+                    Styles styles) {
+    super(uiBuilder, uiMessages);
+    TextStyle itemStyle = textStyle()
+            .horizontalAlignment(Alignment.CENTER)
+            .fontSize(20)
+            .marginTop(10)
+            .marginBottom(10)
+            .marginLeft(30)
+            .marginRight(30)
+            .build();
+    TextStyle allCapsItemStyle = textStyle()
+            .parent(itemStyle)
+            .allCaps(true)
+            .build();
+    container = relativePanel()
+            .style(styles.container())
+            .prepare(image()
+                    .style(styles.backgroundImage())
+                    .build("background.jpg"))
+                .alignLeft()
+                .alignTop()
+                .matchRightWithRight()
+                .matchBottomWithBottom()
+                .add()
+            .prepare(verticalPanel()
+                    .style(style()
+                            .backgroundColor(Color.WHITE)
+                            .build())
+                    .add(label()
+                            .style(allCapsItemStyle)
+                            .build(uiMessages.welcomeTo()))
+                    .add(image()
+                            .style(itemStyle)
+                            .build("AAJLogo.jpg"))
+                    .add(label()
+                            .style(textStyle()
+                                    .parent(allCapsItemStyle)
+                                    .fontSize(40)
+                                    .build())
+                            .build(uiMessages.hi5()))
+                    .add(label()
+                            .style(textStyle()
+                                    .parent(itemStyle)
+                                    .marginTop(40)
+                                    .build())
+                            .build(uiMessages.signIn() + ":"))
+                    .add(login = button()
+                            .style(styles.primaryButton(itemStyle))
+                            .value(uiMessages.office365())
+                            .build())
+                    .build())
+                .centerHorizontally()
+                .centerVertically()
+                .add()
+            .build();
+}
+```
 
 In some cases (such as circular dependencies), you may need to use intermediate variables.
 
